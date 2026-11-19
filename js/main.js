@@ -1,4 +1,4 @@
-/* Small enhancements. Pages, navigation and FAQs work without JavaScript. */
+/* Navigation, contact form and scroll animations. */
 document.documentElement.classList.add("js");
 
 function setupNavigation() {
@@ -40,46 +40,32 @@ function setupNavigation() {
     desktop.addEventListener("change", () => closeMenu());
 }
 
-function setupEnquiryReview() {
+setupNavigation();
+
+function setupContactForm() {
     const form = document.querySelector(".contact-form");
     if (!form) return;
 
-    const interest = form.querySelector("#interest");
-    const result = document.querySelector("#form-result");
-    const submit = form.querySelector("button[type='submit']");
-    const params = new URLSearchParams(window.location.search);
-    const selectedInterest = params.get("interest");
-    const validInterests = ["kids", "adults", "first-class", "events", "other"];
+    const topic = form.elements.namedItem("topic");
+    const otherTopic = form.elements.namedItem("otherTopic");
+    const otherTopicField = document.getElementById("other-topic-field");
+    const requestedTopic = new URLSearchParams(window.location.search).get("topic");
+    const matchingOption = Array.from(topic.options).find((option) => option.dataset.topic === requestedTopic);
 
-    if (validInterests.includes(selectedInterest)) interest.value = selectedInterest;
-    submit.disabled = false;
+    if (matchingOption) topic.value = matchingOption.value;
 
-    // The prototype deliberately has no endpoint and stores no personal data.
-    form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        if (!form.reportValidity()) return;
+    function updateOtherTopic() {
+        const showOtherTopic = topic.value === "Other";
+        otherTopicField.hidden = !showOtherTopic;
+        otherTopic.disabled = !showOtherTopic;
+    }
 
-        result.replaceChildren();
-        const heading = document.createElement("h3");
-        heading.textContent = "Review your enquiry";
-        const summary = document.createElement("p");
-        summary.className = "enquiry-message";
-        const data = new FormData(form);
-        summary.textContent = [
-            `Name: ${data.get("name")}`,
-            `Email: ${data.get("email")}`,
-            data.get("phone") ? `Phone: ${data.get("phone")}` : null,
-            `Interested in: ${interest.selectedOptions[0].textContent}`,
-            "",
-            data.get("message")
-        ].filter((item) => item !== null).join("\n");
-        result.append(heading, summary);
-        result.hidden = false;
-    });
+    topic.addEventListener("change", updateOtherTopic);
+    window.addEventListener("pageshow", updateOtherTopic);
+    updateOtherTopic();
 }
 
-setupNavigation();
-setupEnquiryReview();
+setupContactForm();
 
 function setupReveal() {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -88,10 +74,9 @@ function setupReveal() {
     const selectors = [
         ".hero__content", ".page-hero__layout > *", ".page-hero > .container > h1",
         ".page-hero > .container > h1 + p", ".section-intro > *", ".section-heading",
-        ".class-card", ".coach-card", ".competition-feature > *", ".membership-description",
-        ".membership-plan", ".timetable-section .container", ".first-class-grid .step",
-        ".faq-layout > *", ".event-card", ".contact-info", ".contact-form",
-        ".policy-section .container", ".cta-inner > *"
+        ".class-card", ".coach-card", ".membership-description", ".membership-plan",
+        ".timetable-section .container", ".family-section .container", ".contact-info__item",
+        ".contact-form", ".cta-inner > *"
     ];
     const pending = new Set(document.querySelectorAll(selectors.join(", ")));
     const running = new Map();
@@ -101,7 +86,7 @@ function setupReveal() {
             observer.unobserve(target);
             pending.delete(target);
             const siblings = [...target.parentElement.children].filter((item) =>
-                item.matches(".class-card, .coach-card, .event-card, .step")
+                item.matches(".class-card, .coach-card")
             );
             const delay = Math.max(0, siblings.indexOf(target)) * 100;
             const animation = target.animate([
