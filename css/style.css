@@ -471,6 +471,17 @@ p + p {
     transform: scale(1.025);
 }
 
+.kids-photo {
+    overflow: hidden;
+}
+
+.kids-photo img {
+    /* Crop the misaligned strips at the top and left of the source photo. */
+    object-position: center bottom;
+    transform-origin: center bottom;
+    scale: 1.18;
+}
+
 .class-card__tag {
     position: absolute;
     left: 24px;
@@ -736,6 +747,7 @@ p + p {
 .page-hero__layout img {
     aspect-ratio: 1.2;
     object-fit: cover;
+    object-position: 64% 66%;
     filter: saturate(.23) brightness(.78);
 }
 
@@ -779,6 +791,10 @@ p + p {
     aspect-ratio: 1.7;
     object-fit: cover;
     filter: saturate(.25) brightness(.8);
+}
+
+.membership-description .kids-photo img {
+    scale: 1.08;
 }
 
 .membership-plan {
@@ -1098,8 +1114,11 @@ p + p {
     }
 
     .hero__image {
+        top: -85px;
         width: 100%;
-        object-position: 65% 30%;
+        height: clamp(410px, 68vw, 510px);
+        object-position: 58% bottom;
+        mask-image: linear-gradient(#000 60%, transparent);
         filter: saturate(.25) brightness(.65);
     }
 
