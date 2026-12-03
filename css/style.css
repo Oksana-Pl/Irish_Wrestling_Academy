@@ -471,17 +471,6 @@ p + p {
     transform: scale(1.025);
 }
 
-.kids-photo {
-    overflow: hidden;
-}
-
-.kids-photo img {
-    /* Crop the misaligned strips at the top and left of the source photo. */
-    object-position: center bottom;
-    transform-origin: center bottom;
-    scale: 1.18;
-}
-
 .class-card__tag {
     position: absolute;
     left: 24px;
@@ -791,10 +780,6 @@ p + p {
     aspect-ratio: 1.7;
     object-fit: cover;
     filter: saturate(.25) brightness(.8);
-}
-
-.membership-description .kids-photo img {
-    scale: 1.08;
 }
 
 .membership-plan {
