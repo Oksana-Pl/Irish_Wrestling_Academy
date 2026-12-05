@@ -311,6 +311,10 @@ p + p {
     color: var(--color-accent);
 }
 
+.site-nav a[aria-current="page"] {
+    text-decoration: underline;
+}
+
 .site-nav .nav-cta {
     text-transform: uppercase;
     min-height: 46px;
@@ -562,6 +566,10 @@ p + p {
     background: var(--color-accent);
     color: var(--color-background);
     padding-block: 62px;
+}
+
+.cta-section .button:focus-visible {
+    outline-color: var(--color-background);
 }
 
 .cta-inner {
@@ -858,6 +866,10 @@ p + p {
     vertical-align: top;
 }
 
+.timetable td {
+    font-weight: 600;
+}
+
 .timetable thead th {
     border-bottom: 1px solid #7d9588;
     font-size: var(--text-ui);
@@ -888,7 +900,7 @@ p + p {
 }
 
 .timetable__kids {
-    color: var(--color-accent);
+    color: #ff7938;
 }
 
 .family-section {
@@ -1228,6 +1240,16 @@ p + p {
         align-items: stretch;
     }
 
+}
+
+@media (max-width: 760px) and (max-height: 350px) {
+    .site-header {
+        position: relative;
+    }
+
+    html {
+        scroll-padding-top: 0;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

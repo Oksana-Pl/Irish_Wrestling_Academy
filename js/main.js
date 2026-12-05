@@ -5,6 +5,7 @@ function setupNavigation() {
     const toggle = document.querySelector(".menu-toggle");
     const navigation = document.querySelector(".site-nav");
     if (!toggle || !navigation) return;
+    const header = toggle.closest(".site-header");
 
     function closeMenu(returnFocus = false) {
         toggle.setAttribute("aria-expanded", "false");
@@ -24,6 +25,12 @@ function setupNavigation() {
 
     navigation.addEventListener("click", (event) => {
         if (event.target.closest("a")) closeMenu();
+    });
+
+    document.addEventListener("focusin", (event) => {
+        if (toggle.getAttribute("aria-expanded") === "true" && !header.contains(event.target)) {
+            closeMenu();
+        }
     });
 
     document.addEventListener("keydown", (event) => {
